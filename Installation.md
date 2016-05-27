@@ -14,7 +14,9 @@ These will all be accessed within ROS via a wrapper package. For building these 
 * caffe: Anaconda Python 2.7.6
 * py-faster-rcnn
 
-## Install opencv
+## Install ROS Indigo
+
+## Install opencv 2.4.8
 
 git clone 
 
