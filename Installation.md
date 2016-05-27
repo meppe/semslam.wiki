@@ -1,11 +1,12 @@
 
 This repo builds on the following projects:
 
-* Robot Operating System (indigo version)
-* opencv (version 2.4.8)
-* lsd_slam ()
-* caffe
-* py-faster-rcnn
+* opencv (Computer Vision Toolset, version 2.4.8)
+* Robot Operating System (version indigo)
+* image_pipeline (ROS package)
+* lsd_slam (ROS package)
+* caffe (Deep Learning Toolset)
+* py-faster-rcnn (Object detection framework)
 
 These will all be accessed within ROS via a wrapper package. For building these things, it is crucial to use different python libraries. 
 
@@ -14,14 +15,12 @@ These will all be accessed within ROS via a wrapper package. For building these 
 * caffe: Anaconda Python 2.7.6
 * py-faster-rcnn
 
-## Install ROS Indigo
-
 ## Install opencv 2.4.8
 Follow the instructions here:
 
 http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
 
-After sudo make install, I also did the following additional steps which are described on http://www.samontab.com/web/2014/06/installing-opencv-2-4-9-in-ubuntu-14-04-lts/. However, I don't know if this was really necessary:
+After doing make and sudo make install, I also did the following additional steps which are described on http://www.samontab.com/web/2014/06/installing-opencv-2-4-9-in-ubuntu-14-04-lts/. However, I don't know if this was really necessary:
 
     sudo gedit /etc/ld.so.conf.d/opencv.conf
 
@@ -37,19 +36,30 @@ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 
 Reboot computer
 
+## Install ROS Indigo
+
+Follow the instructions here:
+http://wiki.ros.org/indigo/Installation/Ubuntu
+
+We assume that you have created a catkin package path and call it $ROS_PATH in these instructions.
+
+
+
+
 ## Install lsd_slam
 
 This needs to be installed with the Ubuntu Python 2.7.6. Clone and follow the instructions from here:
 
 https://github.com/tum-vision/lsd_slam
 
-Important: to build use rosmake, not catkin_make. 
+Clone in your $ROS_PATH/src folder. Important: to build use rosmake, not catkin_make. 
 
 ## Install image_pipeline
 
-This is required for camera calibration. Clone from here 
-https://github.com/ros-perception/image_pipeline 
+This is required for camera calibration. Clone from here https://github.com/ros-perception/image_pipeline 
 (make sure you checked out the indigo branch)
+
+after cloning into your $ROS_PATH/src directory, do a catkin_make. If that fails with an error saying that OpenCV_DIR is not set properly, remove all subdirectories in $ROS_PATH/src/image_pipeline _except camera_calibration_. Then try catkin_make again. 
 
 ## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
 
