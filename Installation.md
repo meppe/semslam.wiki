@@ -65,7 +65,25 @@ after cloning into your $ROS_PATH/src directory, do a catkin_make. If that fails
 
 Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
 
-I used the make, not the cmake option. 
+### Compiling with Anaconda Python
+The caffe version will probably not work when using the normal 2.7.6 Ubuntu that comes with Ubuntu. Hence, I used the anaconda version. To enable Anaconda, unceomment the folowing lines in caffe's Makefile.config:
+
+    ANACONDA_HOME := $(HOME)/anaconda2
+    PYTHON_INCLUDE := $(ANACONDA_HOME)/include $(ANACONDA_HOME)/include/python2.7 $(ANACONDA_HOME)/lib/python2.7/site-packages/numpy/core/include
+    PYTHON_LIB := $(ANACONDA_HOME)/lib
+
+make sure these variables are not overwritten later in the Makefile.config by the Ubuntu-Python variables. 
+
+To run anaconda, it is also necessary to add it to the LD_LIBRARY_PATH:
+
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/meppe/anaconda2/lib
+
+The following exports are probably also required:
+
+    export PATH="/home/meppe/anaconda2/bin:$PATH"
+    export LD_LIBRARY_PATH="/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
+
+For compiling caffe I used the make, not the cmake option described in the instructions. 
 
     make all -j4 (where 4 is the numbers of cores you CPU has)
     make pycaffe
@@ -75,6 +93,7 @@ If errors occur, the following may or may not help:
     export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
+### Compiling with Python 2.7.6
 The problem with using Python 2.7.6 is that when running py-faster-rcnn, the following error occurs:
     ImportError: libhdf5_hl.so.10: cannot open shared object file: No such file or directory
 
