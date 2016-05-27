@@ -22,6 +22,18 @@ http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_instal
 
 ## Install lsd_slam
 
+This needs to be installed with the Ubuntu Python 2.7.6. Clone and follow the instructions from here:
+
+https://github.com/tum-vision/lsd_slam
+
+Important: to build use rosmake, not catkin_make. 
+
+## Install image_pipeline
+
+This is required for camera calibration. Clone from here 
+https://github.com/ros-perception/image_pipeline 
+(make sure you checked out the indigo branch)
+
 ## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
 
 Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
