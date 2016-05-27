@@ -17,8 +17,25 @@ These will all be accessed within ROS via a wrapper package. For building these 
 ## Install ROS Indigo
 
 ## Install opencv 2.4.8
+Follow the instructions here:
 
 http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
+
+After sudo make install, I also did the following additional steps which are described here:
+
+    sudo gedit /etc/ld.so.conf.d/opencv.conf
+
+add the following line to the (possibly empty) file that opens:
+
+    /usr/local/lib
+
+The run 
+    sudo ldconfig
+
+Add the following line to your .bashrc
+export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+
+Reboot computer
 
 ## Install lsd_slam
 
