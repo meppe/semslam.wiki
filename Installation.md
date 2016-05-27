@@ -119,3 +119,6 @@ However, turned out this is not true
 
 ## py-faster-rcnn
 
+Clone it from here: https://github.com/rbgirshick/py-faster-rcnn.git
+    
+
