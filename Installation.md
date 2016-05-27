@@ -93,7 +93,7 @@ If errors occur, the following may or may not help:
     export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
-### Compiling with Python 2.7.6
+### Using Python 2.7.6
 The problem with using Python 2.7.6 is that when running py-faster-rcnn, the following error occurs:
     ImportError: libhdf5_hl.so.10: cannot open shared object file: No such file or directory
 
