@@ -22,15 +22,30 @@ http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_instal
 
 ## Install lsd_slam
 
-## Install caffe
+## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
 
-For this, it is important to have the anaconda python version installed. Also, it is necessary to have the paths set as follows:
+Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
+
+I used the make, not the cmake option. 
+
+    make all -j4 (where 4 is the numbers of cores you CPU has)
+    make pycaffe
+
+If errors occur, the following may or may not help:
+
+    export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+
+
+## Install caffe (Anaconda Python 2.7)
+I first thought it is important to have the anaconda python version installed, and to have the paths set as follows:
 
     export ANACONDA_PATH=<path/to/anaconda>
     export PATH="$ANACONDA_PATH/bin:$PATH"
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ANACONDA_PATH/lib
     export LD_LIBRARY_PATH="/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
 
+However, turned out this is not true
 
 ## py-faster-rcnn
 
