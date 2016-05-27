@@ -18,7 +18,7 @@ These will all be accessed within ROS via a wrapper package. For building these 
 
 ## Install opencv 2.4.8
 
-git clone 
+http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
 
 ## Install lsd_slam
 
