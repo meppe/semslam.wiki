@@ -23,6 +23,7 @@ git clone
 ## Install caffe
 
 For this, it is important to have the anaconda python version installed. Also, it is necessary to have the paths set as follows:
+
     export ANACONDA_PATH=<path/to/anaconda>
     export PATH="$ANACONDA_PATH/bin:$PATH"
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ANACONDA_PATH/lib
