@@ -21,7 +21,7 @@ Follow the instructions here:
 
 http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
 
-After sudo make install, I also did the following additional steps which are described here:
+After sudo make install, I also did the following additional steps which are described on http://www.samontab.com/web/2014/06/installing-opencv-2-4-9-in-ubuntu-14-04-lts/. However, I don't know if this was really necessary:
 
     sudo gedit /etc/ld.so.conf.d/opencv.conf
 
