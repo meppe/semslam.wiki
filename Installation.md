@@ -36,6 +36,18 @@ If errors occur, the following may or may not help:
     export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
+The problem with using Python 2.7.6 is that when running py-faster-rcnn, the following error occurs:
+    ImportError: libhdf5_hl.so.10: cannot open shared object file: No such file or directory
+
+This can be fixed in two ways: 
+* creating a symlink from /usr/lib/x86_64-linux-gnu/slibhdf5_hl.so.7 to /usr/lib/x86_64-linux-gnu/slibhdf5_hl.so.10, 
+* installing anaconda python and adding <anaconda_dir>/lib to $LD_LIBRARY_PATH (the folder contains the .so files). However, in both cases, the following error occurs:
+    
+    KeyError: "Couldn't find field google.protobuf.GeneratedCodeInfo.Annotation.path"
+
+So far, I have not found a way to fix this
+
+
 
 ## Install caffe (Anaconda Python 2.7)
 I first thought it is important to have the anaconda python version installed, and to have the paths set as follows:
