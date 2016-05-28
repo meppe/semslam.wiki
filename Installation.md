@@ -61,9 +61,23 @@ This is required for camera calibration. Clone from here https://github.com/ros-
 
 after cloning into your $ROS_PATH/src directory, do a catkin_make. If that fails with an error saying that OpenCV_DIR is not set properly, remove all subdirectories in $ROS_PATH/src/image_pipeline _except camera_calibration_. Then try catkin_make again. 
 
+
+
+## Install py-faster-rcnn
+
+Clone it from here: https://github.com/rbgirshick/py-faster-rcnn.git
+
+follow the instructions on that page
+
+The git actually contains a submodule with caffe that we use
+    
 ## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
 
 Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
+
+The cmake command I used is 
+
+    cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local/opencv -D BUILD_TIFF=ON -D BUILD_EXAMPLES=ON -D CUDA_GENERATION=Kepler -D BUILD_NEW_PYTHON_SUPPORT=ON WITH_TBB=ON -D BUILD_NEW_PYTHON_SUPPORT=ON -D WITH_V4L=ON -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D CUDA_ARCH_BIN=3.0 WITH_QT=ON -D WITH_OPENGL=ON -D ENABLE_FAST_MATH=1 -D CUDA_FAST_MATH=1 -D WITH_CUBLAS=1 ..
 
 ### Compiling with Anaconda Python
 The caffe version will probably not work when using the normal 2.7.6 Ubuntu that comes with Ubuntu. Hence, I used the anaconda version. To enable Anaconda, unceomment the folowing lines in caffe's Makefile.config:
@@ -104,21 +118,4 @@ This can be fixed in two ways:
     KeyError: "Couldn't find field google.protobuf.GeneratedCodeInfo.Annotation.path"
 
 So far, I have not found a way to fix this
-
-
-
-## Install caffe (Anaconda Python 2.7)
-I first thought it is important to have the anaconda python version installed, and to have the paths set as follows:
-
-    export ANACONDA_PATH=<path/to/anaconda>
-    export PATH="$ANACONDA_PATH/bin:$PATH"
-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ANACONDA_PATH/lib
-    export LD_LIBRARY_PATH="/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
-
-However, turned out this is not true
-
-## py-faster-rcnn
-
-Clone it from here: https://github.com/rbgirshick/py-faster-rcnn.git
-    
 
