@@ -2,6 +2,7 @@
 This repo builds on the following projects:
 
 * opencv (Computer Vision Toolset, version 2.4.8)
+* CUDA toolkit (v 7.5) and CUDnn (v. 5)
 * Robot Operating System (version indigo)
 * image_pipeline (ROS package)
 * lsd_slam (ROS package)
@@ -12,8 +13,8 @@ These will all be accessed within ROS via a wrapper package. For building these 
 
 * opencv: Ubuntu built-in Python 2.7.6
 * lsd_slam: Ubuntu built-in Python 2.7.6
-* caffe: Anaconda Python 2.7.6
-* py-faster-rcnn
+* caffe: Anaconda Python 2.7.11
+* py-faster-rcnn: Anaconda Python 2.7.11
 
 ## Clone git repository
 First, clone this repository using 
@@ -21,6 +22,9 @@ First, clone this repository using
     git clone https://github.com/meppe/semslam.git
     git submodule update --init --recursive
 
+## Install CUDA and CUDnn
+
+Follow the instructions as for tensorflow: https://www.tensorflow.org/versions/r0.8/get_started/os_setup.html#optional-install-cuda-gpus-on-linux
 
 ## Install opencv 2.4.8
 Follow the instructions here:
