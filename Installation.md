@@ -39,11 +39,12 @@ Install it as follows
 
     tar xvzf tar xzvf cudnn-7.5-linux-x64-v5.0-ga.tgz
     cd cuda
-    mkdir /usr/local/cudnn
-    cp * -r /usr/local/cudnn/
-    echo 'export LD_LIBRARY_PATH=/usr/local/cudnn:$LD_LIBRARY_PATH' >> ~/.bashrc
-    echo 'export LD_LIBRARY_PATH=/usr/local/cudnn/include:$LD_LIBRARY_PATH' >> ~/.bashrc
-    echo 'export LD_LIBRARY_PATH=/usr/local/cudnn/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+    sudo cp include/cudnn.h /usr/local/cuda/include
+    sudo cp lib64/libcudnn* /usr/local/cuda/lib64
+    sudo chmod a+r /usr/local/cuda/lib64/libcudnn*
+    echo 'export LD_LIBRARY_PATH=/usr/local/cuda:$LD_LIBRARY_PATH' >> ~/.bashrc
+    echo 'export LD_LIBRARY_PATH=/usr/local/cuda/include:$LD_LIBRARY_PATH' >> ~/.bashrc
+    echo 'export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
     source ~/.bashrc
    
 I am unsure if the last two exports are actually required, but added them to be on the safe side. 
