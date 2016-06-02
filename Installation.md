@@ -33,9 +33,7 @@ Install it using the following commands:
     sudo apt-get update
     sudo apt-get install cuda
 
-Download CUDnn from here (registration for Nvidia dev program required)
-
-    https://developer.nvidia.com/cudnn
+Download CUDnn from here (registration for Nvidia dev program required) https://developer.nvidia.com/cudnn
 
 Install it as follows
 
