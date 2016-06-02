@@ -24,7 +24,32 @@ First, clone this repository using
 
 ## Install CUDA and CUDnn
 
-Follow the instructions as for tensorflow: https://www.tensorflow.org/versions/r0.8/get_started/os_setup.html#optional-install-cuda-gpus-on-linux
+Download CUDA 7.5 from here:
+https://developer.nvidia.com/cuda-downloads
+
+Install it using the following commands:
+    
+    sudo dpkg -i cuda-repo-ubuntu1404-7-5-local_7.5-18_amd64.deb
+    sudo apt-get update
+    sudo apt-get install cuda
+
+Download CUDnn from here (registration for Nvidia dev program required)
+
+    https://developer.nvidia.com/cudnn
+
+Install it as follows
+
+    tar xvzf tar xzvf cudnn-7.5-linux-x64-v5.0-ga.tgz
+    cd cuda
+    mkdir /usr/local/cudnn
+    cp * -r /usr/local/cudnn/
+    echo 'export LD_LIBRARY_PATH=/usr/local/cudnn:$LD_LIBRARY_PATH' >> ~/.bashrc
+    echo 'export LD_LIBRARY_PATH=/usr/local/cudnn/include:$LD_LIBRARY_PATH' >> ~/.bashrc
+    echo 'export LD_LIBRARY_PATH=/usr/local/cudnn/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+    source ~/.bashrc
+   
+I am unsure if the last two exports are actually required, but added them to be on the safe side. 
+    
 
 ## Install opencv 2.4.8
 Follow the instructions here:
