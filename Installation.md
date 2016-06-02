@@ -27,6 +27,10 @@ Follow the instructions here:
 
 http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
 
+The cmake command depends on your system. For an older GT640 Graphics card I used:
+
+    cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local/opencv -D BUILD_TIFF=ON -D BUILD_EXAMPLES=ON -D CUDA_GENERATION=Kepler -D BUILD_NEW_PYTHON_SUPPORT=ON WITH_TBB=ON -D BUILD_NEW_PYTHON_SUPPORT=ON -D WITH_V4L=ON -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D CUDA_ARCH_BIN=3.0 WITH_QT=ON -D WITH_OPENGL=ON -D ENABLE_FAST_MATH=1 -D CUDA_FAST_MATH=1 -D WITH_CUBLAS=1 ..
+
 After doing make and sudo make install, I also did the following additional steps which are described on http://www.samontab.com/web/2014/06/installing-opencv-2-4-9-in-ubuntu-14-04-lts/. However, I don't know if this was really necessary:
 
     sudo gedit /etc/ld.so.conf.d/opencv.conf
@@ -42,6 +46,37 @@ Add the following line to your .bashrc
 export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 
 Reboot computer
+
+## Alternatively: Install opencv 2.4.13
+
+Follow the instructions here:
+
+http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
+
+Seems that there is a problem with QT for opencv versions other than 2.4.8. Here is a discussion about it:
+https://github.com/tum-vision/lsd_slam/issues/30. It recommends to leave the QT option alone in the CMAKE command
+
+The cmake command depends on your system. For a Laptop dedicated 840M card I used:
+
+    cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local/opencv -D BUILD_TIFF=ON -D BUILD_EXAMPLES=ON -D CUDA_GENERATION=Maxwell -D BUILD_NEW_PYTHON_SUPPORT=ON WITH_TBB=ON -D BUILD_NEW_PYTHON_SUPPORT=ON -D WITH_V4L=ON -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D CUDA_ARCH_BIN=3.0 -D WITH_OPENGL=ON -D ENABLE_FAST_MATH=1 -D CUDA_FAST_MATH=1 -D WITH_CUBLAS=1 ..
+
+
+After doing make and sudo make install, I also did the following additional steps which are described on http://www.samontab.com/web/2014/06/installing-opencv-2-4-9-in-ubuntu-14-04-lts/. However, I don't know if this was really necessary:
+
+    sudo gedit /etc/ld.so.conf.d/opencv.conf
+
+add the following line to the (possibly empty) file that opens:
+
+    /usr/local/lib
+
+The run 
+    sudo ldconfig
+
+Add the following line to your .bashrc
+export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+
+Reboot computer
+
 
 ## Install ROS Indigo
 
