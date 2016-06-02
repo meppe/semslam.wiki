@@ -15,6 +15,13 @@ These will all be accessed within ROS via a wrapper package. For building these 
 * caffe: Anaconda Python 2.7.6
 * py-faster-rcnn
 
+## Clone git repository
+First, clone this repository using 
+   
+    git clone https://github.com/meppe/semslam.git
+    git submodule update --init --recursive
+
+
 ## Install opencv 2.4.8
 Follow the instructions here:
 
