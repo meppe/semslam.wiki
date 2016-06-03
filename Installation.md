@@ -28,6 +28,10 @@ You need the proprietary NVIDIA driver for Ubuntu. If you have problems, e.g., b
 http://rajat-osgyan.blogspot.de/2015/05/how-to-install-latest-nvidia-driver-in.html
 I installed the nvidia-361 driver on my ASUS Zenbook UX303LN. 
 
+To check your driver version enter 
+
+    primusrun glxinfo | grep OpenGL
+
 Download CUDA 7.5 from here:
 https://developer.nvidia.com/cuda-downloads
 
