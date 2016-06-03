@@ -24,7 +24,7 @@ First, clone this repository using
 
 ## Install NVIDIA Driver, CUDA and CUDnn
 
-You need the proprietary NVIDIA driver for Ubuntu. If you have problems, e.g., because you have a laptop with a built-in powersaving Intel graphics card plus a dedicated nvidia graphics card, follow these instructions:
+*) You need the proprietary NVIDIA driver for Ubuntu. If you have problems, e.g., because you have a laptop with a built-in powersaving Intel graphics card plus a dedicated nvidia graphics card, follow these instructions:
 http://rajat-osgyan.blogspot.de/2015/05/how-to-install-latest-nvidia-driver-in.html
 I installed the nvidia-361 driver on my ASUS Zenbook UX303LN. 
 
@@ -32,12 +32,14 @@ To check your driver version enter
 
     primusrun glxinfo | grep OpenGL
 
-Download CUDA 7.5 from here:
+*) Download CUDA 7.5 from here:
 https://developer.nvidia.com/cuda-downloads
 
 Its best to download the .run file, in particular when you do not use the driver version that comes with the .deb (which is the nvidia-352 driver for cuda 7.5). Here's the direct link: http://developer.download.nvidia.com/compute/cuda/7.5/Prod/local_installers/cuda_7.5.18_linux.run
 
-Download CUDnn from here (registration for Nvidia dev program required) https://developer.nvidia.com/cudnn
+Here are detailed installation instructions: http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/#axzz4AWiLGVml
+
+*) Download CUDnn from here (registration for Nvidia dev program required) https://developer.nvidia.com/cudnn
 
 Install it as follows
 
