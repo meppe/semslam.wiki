@@ -24,7 +24,7 @@ First, clone this repository using
 
 ## Install NVIDIA Driver, CUDA and CUDnn
 
-You need the proprietary NVIDIA driver for Ubuntu. If you have problems (e.g. because you have a laptop with a built-in plus a dedicated nvidia graphics card), follow these instructions:
+You need the proprietary NVIDIA driver for Ubuntu. If you have problems, e.g., because you have a laptop with a built-in powersaving Intel graphics card plus a dedicated nvidia graphics card, follow these instructions:
 http://rajat-osgyan.blogspot.de/2015/05/how-to-install-latest-nvidia-driver-in.html
 I installed the nvidia-361 driver on my ASUS Zenbook UX303LN. 
 
