@@ -86,9 +86,9 @@ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 
 Reboot computer
 
-## Alternatively: Install opencv 2.4.13
+## Alternatively: Install opencv 2.4.13 (in my case the compilation failed, and 2.4.8 is recommended by lsd_slam any ways.)
 
-Follow the instructions here:
+If you want to try, follow the instructions here:
 
 http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
 
