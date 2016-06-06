@@ -145,21 +145,20 @@ after cloning into your $ROS_PATH/src directory, do a catkin_make. If that fails
 
 
 
-## Install py-faster-rcnn
-
+## Install py-faster-rcnn and caffe
 Clone it from here: https://github.com/rbgirshick/py-faster-rcnn.git
 
 follow the instructions on that page
 
-The git actually contains a submodule with caffe that we use
+### Install Python in a VirtualEnv. 
+
+Here is a good decription about how to install Python in a virtual envronment, so that [you don't have t mess around with your current Pythn configutation: 
+http://mbless.de/blog/2016/01/09/upgrade-to-python-2711-on-ubuntu-1404-lts.html
+
     
 ## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
+The py-faster-rcnn git actually contains a submodule with caffe that we use. Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
 
-Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
-
-The cmake command I used is 
-
-    cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local/opencv -D BUILD_TIFF=ON -D BUILD_EXAMPLES=ON -D CUDA_GENERATION=Kepler -D BUILD_NEW_PYTHON_SUPPORT=ON WITH_TBB=ON -D BUILD_NEW_PYTHON_SUPPORT=ON -D WITH_V4L=ON -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D CUDA_ARCH_BIN=3.0 WITH_QT=ON -D WITH_OPENGL=ON -D ENABLE_FAST_MATH=1 -D CUDA_FAST_MATH=1 -D WITH_CUBLAS=1 ..
 
 ### Compiling with Anaconda Python
 The caffe version will probably not work when using the normal 2.7.6 Ubuntu that comes with Ubuntu. Hence, I used the anaconda version. To enable Anaconda, unceomment the folowing lines in caffe's Makefile.config:
