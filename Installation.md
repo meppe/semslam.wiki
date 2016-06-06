@@ -58,8 +58,9 @@ Install it as follows
    
 I am unsure if the last two exports are actually required, but added them to be on the safe side. 
     
+## Install opencv
 
-## Install opencv 2.4.8
+### Recommended: Install opencv 2.4.8
 Download from here: https://github.com/Itseez/opencv/releases/tag/2.4.8 and follow the instructions here http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation
 
 The cmake command depends on your system. For an older GT640 Graphics card I used:
@@ -86,7 +87,7 @@ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 
 Reboot computer
 
-## Alternatively: Install opencv 2.4.13 (in my case the compilation failed, and 2.4.8 is recommended by lsd_slam any ways.)
+### Alternatively: Install opencv 2.4.13 (in my case the compilation failed, and 2.4.8 is recommended by lsd_slam any ways.)
 
 If you want to try, follow the instructions here:
 
