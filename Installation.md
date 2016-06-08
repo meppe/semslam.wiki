@@ -24,10 +24,12 @@ First, clone this repository using
 
 ## Install NVIDIA Driver, CUDA and CUDnn
 
+This is tricky, especially if you have a laptop with a built-in intel graphics card and an additional NVIDIA graphics card for performance. I hacked around for quite long; now I have the nvidia-352 driver running, but can not reproduce how I got there. Below are some guidelines:
+
 ### Proprietary NVIDIA drivers
 You need the proprietary NVIDIA driver for Ubuntu. If you have problems, e.g., because you have a laptop with a built-in powersaving Intel graphics card plus a dedicated nvidia graphics card, follow these instructions:
 http://rajat-osgyan.blogspot.de/2015/05/how-to-install-latest-nvidia-driver-in.html
-I installed the nvidia-361 driver on my ASUS Zenbook UX303LN. 
+I first installed the nvidia-361 driver on my ASUS Zenbook UX303LN, but this caused problems with CUDA. I then removed the 361 driver, and also the ppa sources and went back to the 352 driver, which then suddenly worked. 
 
 To check your driver version enter 
 
