@@ -9,12 +9,7 @@ This repo builds on the following projects:
 * caffe (Deep Learning Toolset)
 * py-faster-rcnn (Object detection framework)
 
-These will all be accessed within ROS via a wrapper package. For building these things, it is crucial to use different python libraries. 
-
-* opencv: Ubuntu built-in Python 2.7.6
-* lsd_slam: Ubuntu built-in Python 2.7.6
-* caffe: Anaconda Python 2.7.11
-* py-faster-rcnn: Anaconda Python 2.7.11
+I used Python 2.7.6 and Python 2.7.11 mostly (2.7.11 in a virtualenv). Anaconda python is problematic to use with ROS. 
 
 ## Clone git repository
 First, clone this repository using 
@@ -132,12 +127,9 @@ We assume that you have created a catkin package path and call it $ROS_PATH in t
 
 ## Install lsd_slam
 
-This needs to be installed with the Ubuntu Python 2.7.6. The repository is already added as submodule. 
+This needs to be installed with the Ubuntu Python 2.7.6. A copy of the catkin branch of the repository https://github.com/tum-vision/lsd_slam is included
 
 
-https://github.com/tum-vision/lsd_slam
-
-Clone in your $ROS_PATH/src folder. Important: to build use rosmake, not catkin_make. 
 
 ### Some hints if compilation fails:
 
