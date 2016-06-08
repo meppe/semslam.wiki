@@ -11,12 +11,6 @@ This repo builds on the following projects:
 
 I used Python 2.7.6 and Python 2.7.11 mostly (2.7.11 in a virtualenv). Anaconda python is problematic to use with ROS. 
 
-## Clone git repository
-First, clone this repository using 
-   
-    git clone https://github.com/meppe/semslam.git
-    git submodule update --init --recursive
-
 ## Install NVIDIA Driver, CUDA and CUDnn
 
 This is tricky, especially if you have a laptop with a built-in intel graphics card and an additional NVIDIA graphics card for performance. I hacked around for quite long; now I have the nvidia-352 driver running, but can not reproduce how I got there. Below are some guidelines:
@@ -84,7 +78,58 @@ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 
 Reboot computer
 
-### Alternatively: Install opencv 2.4.13 (in my case the compilation failed, and 2.4.8 is recommended by lsd_slam any ways.)
+
+
+## Install ROS Indigo
+
+Follow the instructions here:
+http://wiki.ros.org/indigo/Installation/Ubuntu
+
+
+## Clone git repository
+
+First, clone this repository, including submodules. We will refer to the semslam repository as $ROS_PATH
+
+    git clone https://github.com/meppe/semslam.git
+    git submodule update --init --recursive
+
+
+## Compile git repository
+
+In my case, a simple catkin_make did not succeed. I had to compile the lsd_slam packages first, and then the rest. Do this as follows
+
+    cd $ROS_PATH
+    catkin_make --pkg lsd_slam_viewer
+    catkin_make --pkg lsd_slam_core
+    catkin_make
+
+### Some hints if compilation fails:
+
+* The TUM guys' original repository contains a version which uses rosmake, not catkin_make. Details can be found here: https://github.com/tum-vision/lsd_slam
+* The TUM repository also has a catkin branch. This is what we are using. Here are step-by-step instructions to build the original tum repository catkin branch: http://visbot.blogspot.de/2014/11/tutorial-building-of-lsd-slam-on-ros.html. The modified CMakeLists.txt and package.xml files can be found in $ROS_PATH/lsd_slam_catkin_patch
+
+
+If compiling image_pipeline fails with an error saying that OpenCV_DIR is not set properly, remove all subdirectories in $ROS_PATH/src/image_pipeline _except camera_calibration_. Then try catkin_make again. 
+
+
+
+## compile py-faster-rcnn and caffe
+
+py-faster-rcnn is a submodule located in $ROS_PATH/src/frcnn/src/py-faster-rcnn. To compile it, follow the instruction on this page: https://github.com/rbgirshick/py-faster-rcnn.git. It also contains a submodule for caffe. To compile that, follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
+
+
+## (Install Python in a VirtualEnv. 
+
+Here is a good decription about how to install Python in a virtual envronment, so that [you don't have t mess around with your current Pythn configutation: 
+http://mbless.de/blog/2016/01/09/upgrade-to-python-2711-on-ubuntu-1404-lts.html
+
+    
+## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
+The py-faster-rcnn git actually contains a submodule with caffe that we use. Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
+
+## Some additional hints
+
+### Install opencv 2.4.13 (in my case the compilation failed, and 2.4.8 is recommended by lsd_slam any ways.)
 
 If you want to try, follow the instructions here:
 
@@ -115,54 +160,8 @@ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
 Reboot computer
 
 
-## Install ROS Indigo
-
-Follow the instructions here:
-http://wiki.ros.org/indigo/Installation/Ubuntu
-
-We assume that you have created a catkin package path and call it $ROS_PATH in these instructions.
-
-
-
-
-## Install lsd_slam
-
-This needs to be installed with the Ubuntu Python 2.7.6. A copy of the catkin branch of the repository https://github.com/tum-vision/lsd_slam is included
-
-
-
-### Some hints if compilation fails:
-
-* The TUM guys' original repository contains a version which uses rosmake, not catkin_make. Details can be found here: https://github.com/tum-vision/lsd_slam
-* The TUM repository also has a catkin branch. Here are step-by-step instructions to build the original tum repository catkin branch: http://visbot.blogspot.de/2014/11/tutorial-building-of-lsd-slam-on-ros.html
-* 
-
-## Install image_pipeline
-
-This is required for camera calibration. Clone from here https://github.com/ros-perception/image_pipeline 
-(make sure you checked out the indigo branch)
-
-after cloning into your $ROS_PATH/src directory, do a catkin_make. If that fails with an error saying that OpenCV_DIR is not set properly, remove all subdirectories in $ROS_PATH/src/image_pipeline _except camera_calibration_. Then try catkin_make again. 
-
-
-
-## Install py-faster-rcnn and caffe
-Clone it from here: https://github.com/rbgirshick/py-faster-rcnn.git
-
-follow the instructions on that page
-
-### Install Python in a VirtualEnv. 
-
-Here is a good decription about how to install Python in a virtual envronment, so that [you don't have t mess around with your current Pythn configutation: 
-http://mbless.de/blog/2016/01/09/upgrade-to-python-2711-on-ubuntu-1404-lts.html
-
-    
-## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
-The py-faster-rcnn git actually contains a submodule with caffe that we use. Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
-
-
-### Compiling with Anaconda Python
-The caffe version will probably not work when using the normal 2.7.6 Ubuntu that comes with Ubuntu. Hence, I used the anaconda version. To enable Anaconda, unceomment the folowing lines in caffe's Makefile.config:
+### Compiling caffe with Anaconda Python
+The caffe version might not work when using the normal 2.7.6 Ubuntu that comes with Ubuntu. Hence, I used the anaconda version. To enable Anaconda, unceomment the folowing lines in caffe's Makefile.config:
 
     ANACONDA_HOME := $(HOME)/anaconda2
     PYTHON_INCLUDE := $(ANACONDA_HOME)/include $(ANACONDA_HOME)/include/python2.7 $(ANACONDA_HOME)/lib/python2.7/site-packages/numpy/core/include
@@ -189,7 +188,7 @@ If errors occur, the following may or may not help:
     export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
-### Using Python 2.7.6
+### Compiling caffe with Python 2.7.6
 The problem with using Python 2.7.6 is that when running py-faster-rcnn, the following error occurs:
     ImportError: libhdf5_hl.so.10: cannot open shared object file: No such file or directory
 
