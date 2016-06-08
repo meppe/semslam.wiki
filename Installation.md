@@ -132,11 +132,18 @@ We assume that you have created a catkin package path and call it $ROS_PATH in t
 
 ## Install lsd_slam
 
-This needs to be installed with the Ubuntu Python 2.7.6. Clone and follow the instructions from here:
+This needs to be installed with the Ubuntu Python 2.7.6. The repository is already added as submodule. 
+
 
 https://github.com/tum-vision/lsd_slam
 
 Clone in your $ROS_PATH/src folder. Important: to build use rosmake, not catkin_make. 
+
+### Some hints if compilation fails:
+
+* The TUM guys' original repository contains a version which uses rosmake, not catkin_make. Details can be found here: https://github.com/tum-vision/lsd_slam
+* The TUM repository also has a catkin branch. Here are step-by-step instructions to build the original tum repository catkin branch: http://visbot.blogspot.de/2014/11/tutorial-building-of-lsd-slam-on-ros.html
+* 
 
 ## Install image_pipeline
 
