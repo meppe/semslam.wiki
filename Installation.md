@@ -118,16 +118,18 @@ If compiling image_pipeline fails with an error saying that OpenCV_DIR is not se
 py-faster-rcnn is a submodule located in $ROS_PATH/src/frcnn/src/py-faster-rcnn. To compile it, follow the instruction on this page: https://github.com/rbgirshick/py-faster-rcnn.git. It also contains a submodule for caffe. To compile that, follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
 
 
-## (Install Python in a VirtualEnv. 
-
-Here is a good decription about how to install Python in a virtual envronment, so that [you don't have t mess around with your current Pythn configutation: 
-http://mbless.de/blog/2016/01/09/upgrade-to-python-2711-on-ubuntu-1404-lts.html
-
     
 ## Install caffe (Built-in Python 2.7.6 that comes with Ubuntu 14.04)
 The py-faster-rcnn git actually contains a submodule with caffe that we use. Follow the instructions here: http://caffe.berkeleyvision.org/installation.html#compilation
 
 ## Some additional hints
+
+## Install Python 2.7.11 in a VirtualEnv. 
+
+Here is a good decription about how to install Python in a virtual envronment, so that you don't have to mess around with your current Python configutation: 
+http://mbless.de/blog/2016/01/09/upgrade-to-python-2711-on-ubuntu-1404-lts.html
+
+
 
 ### Install opencv 2.4.13 (in my case the compilation failed, and 2.4.8 is recommended by lsd_slam any ways.)
 
