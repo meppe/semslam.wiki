@@ -103,6 +103,10 @@ In my case, a simple catkin_make did not succeed. I had to compile the lsd_slam 
     catkin_make --pkg lsd_slam_core
     catkin_make
 
+After compilation, you have to copy the generated binaries to appropriate places using the script:
+
+    ./create_binary_lsd_links.sh
+
 ### Some hints if compilation fails:
 
 * The TUM guys' original repository contains a version which uses rosmake, not catkin_make. Details can be found here: https://github.com/tum-vision/lsd_slam
@@ -201,4 +205,10 @@ This can be fixed in two ways:
     KeyError: "Couldn't find field google.protobuf.GeneratedCodeInfo.Annotation.path"
 
 So far, I have not found a way to fix this
+
+# Run slam demo
+
+To run a demo start the script:
+
+     ./run_slam_bag.sh
 
