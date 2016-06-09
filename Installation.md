@@ -105,7 +105,7 @@ In my case, a simple catkin_make did not succeed. I had to compile the lsd_slam 
 
 After compilation, you have to source the setup.bash in the devel directory. I recommend to do that in the .bashrc, as follows:
 
-    echo 'source devel/setup.bash' >> ~/.bashrc
+    echo 'source $ROS_PATH/devel/setup.bash' >> ~/.bashrc
     bash
 
 ### Some hints if compilation fails:
