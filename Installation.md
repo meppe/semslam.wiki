@@ -103,9 +103,10 @@ In my case, a simple catkin_make did not succeed. I had to compile the lsd_slam 
     catkin_make --pkg lsd_slam_core
     catkin_make
 
-After compilation, you have to copy the generated binaries to appropriate places using the script:
+After compilation, you have to source the setup.bash in the devel directory. I recommend to do that in the .bashrc, as follows:
 
-    ./create_binary_lsd_links.sh
+    echo 'source devel/setup.bash' >> ~/.bashrc
+    bash
 
 ### Some hints if compilation fails:
 
