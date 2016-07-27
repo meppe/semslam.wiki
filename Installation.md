@@ -219,3 +219,9 @@ To run a demo start the script:
 
      ./run_slam_bag.sh
 
+# Troubleshooting
+If you get an error as follows:
+
+    Check failed: error == cudaSuccess (8 vs. 0) invalid device function 
+
+changing this line: `__C.USE_GPU_NMS = True` to `__C.USE_GPU_NMS = False` in p`y-faster-rcnn/lib/fast_rcnn/config.py` solves the problem
