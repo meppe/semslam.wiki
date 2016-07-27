@@ -11,6 +11,10 @@ This repo builds on the following projects:
 
 I used Python 2.7.6 and Python 2.7.11 mostly (2.7.11 in a virtualenv). Anaconda python is problematic to use with ROS. 
 
+## Clone repository
+
+`git clone https://github.com/meppe/semslam.git`
+
 ## Install NVIDIA Driver, CUDA and CUDnn
 
 This is tricky, especially if you have a laptop with a built-in intel graphics card and an additional NVIDIA graphics card for performance. I hacked around for quite long; now I have the nvidia-352 driver running, but can not reproduce how I got there. Below are some guidelines:
