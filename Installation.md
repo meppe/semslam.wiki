@@ -13,9 +13,9 @@ I used Python 2.7.6 and Python 2.7.11 mostly (2.7.11 in a virtualenv). Anaconda 
 
 ## Clone repository and submodules
 
-`git clone https://github.com/meppe/semslam.git`
-`cd semslam`
-`git submodule update --init --recursive `
+    git clone https://github.com/meppe/semslam.git
+    cd semslam
+    git submodule update --init --recursive
 
 ## Install NVIDIA Driver, CUDA and CUDnn
 
