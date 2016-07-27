@@ -11,9 +11,11 @@ This repo builds on the following projects:
 
 I used Python 2.7.6 and Python 2.7.11 mostly (2.7.11 in a virtualenv). Anaconda python is problematic to use with ROS. 
 
-## Clone repository
+## Clone repository and submodules
 
 `git clone https://github.com/meppe/semslam.git`
+`cd semslam`
+`git submodule update --init --recursive `
 
 ## Install NVIDIA Driver, CUDA and CUDnn
 
