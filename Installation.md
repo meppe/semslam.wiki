@@ -73,7 +73,7 @@ add the following line to the (possibly empty) file that opens:
     /usr/local/lib
 
 The run 
-    sudo ldconfig
+    `sudo ldconfig`
 
 Add the following line to your .bashrc
 export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
