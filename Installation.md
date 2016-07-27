@@ -203,11 +203,15 @@ The problem with using Python 2.7.6 is that when running py-faster-rcnn, the fol
 
 This can be fixed in two ways: 
 * creating a symlink from /usr/lib/x86_64-linux-gnu/slibhdf5_hl.so.7 to /usr/lib/x86_64-linux-gnu/slibhdf5_hl.so.10, 
-* installing anaconda python and adding <anaconda_dir>/lib to $LD_LIBRARY_PATH (the folder contains the .so files). However, in both cases, the following error occurs:
+* installing anaconda python and adding <anaconda_dir>/lib to $LD_LIBRARY_PATH (the folder contains the .so files). 
+
+If the following error occurs:
     
     KeyError: "Couldn't find field google.protobuf.GeneratedCodeInfo.Annotation.path"
 
-So far, I have not found a way to fix this
+then you need to install a custom protobuf version. I found that one that comes with tensorflow works (https://www.tensorflow.org/versions/r0.9/get_started/os_setup.html#protobuf-library-related-issues). You can get install it as follows:
+
+    sudo pip install --upgrade https://storage.googleapis.com/tensorflow/linux/cpu/protobuf-3.0.0b2.post2-cp27-none-linux_x86_64.whl
 
 # Run slam demo
 
