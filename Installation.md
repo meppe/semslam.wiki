@@ -6,6 +6,7 @@ This repo builds on the following projects:
 * Robot Operating System (version indigo)
 * image_pipeline (ROS package)
 * lsd_slam (ROS package)
+* image_transport (ROS package)
 * caffe (Deep Learning Toolset)
 * py-faster-rcnn (Object detection framework)
 
